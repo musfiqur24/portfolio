@@ -19,15 +19,15 @@ export const Container = styled.section`
   .signature-bar {
     display: flex;
     align-items: center;
-    gap: 0.45rem;
-    margin-bottom: 0.55rem;
+    gap: 0.55rem;
+    margin-bottom: 0.65rem;
     color: var(--text-secondary);
     font-family: "SFMono-Regular", Consolas, monospace;
-    font-size: 0.85rem;
+    font-size: 1rem;
 
     i {
-      width: 0.55rem;
-      height: 0.55rem;
+      width: 0.65rem;
+      height: 0.65rem;
       border-radius: 50%;
       background: #ff796d;
 
@@ -35,7 +35,7 @@ export const Container = styled.section`
       &:nth-child(3) { background: #5fe0a7; }
     }
 
-    span { margin-left: 0.35rem; opacity: 0.75; }
+    span { margin-left: 0.4rem; opacity: 0.75; }
   }
 
   .hero-kicker {

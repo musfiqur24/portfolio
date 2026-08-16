@@ -69,8 +69,64 @@ export const GlobalStyle = createGlobalStyle`
       }
 
       header.header-fixed {
-        background: rgba(248, 246, 255, 0.92);
-        border-bottom-color: var(--border);
+        background: linear-gradient(
+          108deg,
+          #33254f 0%,
+          #4b367b 50%,
+          #7257a8 100%
+        );
+        border-bottom-color: rgba(255, 255, 255, 0.28);
+        box-shadow: 0 0.9rem 2.4rem rgba(51, 37, 79, 0.28);
+
+        .brand-mark {
+          border-color: rgba(255, 255, 255, 0.42);
+          background: rgba(255, 255, 255, 0.12);
+          color: #fbfaff;
+        }
+
+        .brand-copy,
+        .theme-toggle {
+          color: #fbfaff;
+        }
+
+        .theme-toggle,
+        .menu {
+          border-color: rgba(255, 255, 255, 0.32);
+          background: rgba(255, 255, 255, 0.12);
+        }
+
+        .menu::before,
+        .menu::after,
+        .menu span {
+          background: #fbfaff;
+        }
+
+        .theme-toggle:hover {
+          border-color: rgba(255, 255, 255, 0.58);
+          color: #ffffff;
+        }
+
+        @media (min-width: 961px) {
+          nav a {
+            color: rgba(255, 255, 255, 0.9);
+
+            &::after {
+              background: #e9dcff;
+            }
+
+            &.resume-link {
+              border-color: rgba(255, 255, 255, 0.38);
+              background: rgba(255, 255, 255, 0.09);
+              color: #ffffff;
+            }
+
+            &.resume-link:hover {
+              border-color: rgba(255, 255, 255, 0.64);
+              background: rgba(255, 255, 255, 0.16);
+              color: #ffffff;
+            }
+          }
+        }
       }
 
       main [id^="tsparticles"] {
