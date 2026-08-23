@@ -6,9 +6,9 @@ import { Reveal } from "../motion/Reveal";
 
 const roles = [
   {
-    id: "hubexpert-backend-engineer",
+    id: "hubxpert-backend-engineer",
     title: "Junior Backend Engineer",
-    company: "Hubexpert",
+    company: "Hubxpert",
     period: "Feb 2026 - Present",
     highlights: [
       "Build HubSpot automations that streamline lead, customer, and internal business processes.",

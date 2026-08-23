@@ -27,8 +27,12 @@
     "web-vitals": "^2.1.0"
   },
   "scripts": {
+    "postinstall": "node scripts/patch-cra-deprecations.cjs",
+    "prestart": "node scripts/patch-cra-deprecations.cjs",
     "start": "react-scripts start",
+    "prebuild": "node scripts/patch-cra-deprecations.cjs",
     "build": "react-scripts build",
+    "pretest": "node scripts/patch-cra-deprecations.cjs",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },

@@ -39,6 +39,8 @@ export const Container = styled.section`
   .project-carousel {
     position: relative;
     z-index: 1;
+    width: calc(100% - clamp(1.6rem, 3vw, 3.2rem));
+    margin: 2.4rem auto 0;
     overflow: visible;
     border: 1px solid color-mix(in srgb, var(--green) 24%, var(--border));
     border-radius: 2.6rem;
@@ -68,11 +70,39 @@ export const Container = styled.section`
       content: "";
     }
 
+    &::before {
+      opacity: 1;
+    }
+
     &::after {
       top: -2.25rem;
       right: 2.8%;
       left: 2.8%;
       opacity: 0.72;
+    }
+
+    .project-carousel-page {
+      position: absolute;
+      z-index: -1;
+      height: 1.15rem;
+      border-top: 1px solid color-mix(in srgb, var(--green) 24%, var(--border));
+      border-radius: 2.6rem 2.6rem 0 0;
+      background: color-mix(in srgb, var(--card-surface) 92%, var(--surface-solid));
+      opacity: 0.56;
+      pointer-events: none;
+    }
+
+    .project-carousel-page--three {
+      top: -3.35rem;
+      right: 4.2%;
+      left: 4.2%;
+    }
+
+    .project-carousel-page--four {
+      top: -4.45rem;
+      right: 5.6%;
+      left: 5.6%;
+      opacity: 0.42;
     }
   }
 
@@ -131,8 +161,8 @@ export const Container = styled.section`
 
   .project-slide {
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: clamp(2.2rem, 4vw, 5rem);
+    grid-template-columns: minmax(0, 1.25fr) minmax(28rem, 0.75fr);
+    gap: clamp(2rem, 3vw, 4rem);
     height: 40rem;
     min-height: 0;
     padding: clamp(2rem, 3.2vw, 3.4rem);
@@ -184,7 +214,7 @@ export const Container = styled.section`
   }
 
   .project-description {
-    max-width: 50rem;
+    max-width: 64rem;
     color: var(--text-secondary);
     font-size: clamp(1.2rem, 1.3vw, 1.45rem);
     line-height: 1.7;
@@ -246,12 +276,13 @@ export const Container = styled.section`
 
   .project-preview {
     display: flex;
+    width: min(100%, 50rem);
     min-width: 0;
     height: auto;
-    aspect-ratio: 16 / 9;
     min-height: 0;
     flex-direction: column;
     align-self: center;
+    justify-self: end;
     padding: 1rem;
     border: 1px solid color-mix(in srgb, var(--pink) 42%, var(--border));
     border-radius: 2rem;
@@ -290,11 +321,21 @@ export const Container = styled.section`
 
   .project-image {
     position: relative;
+    display: block;
+    width: 100%;
     min-height: 0;
-    flex: 1;
+    flex: 0 0 auto;
     overflow: hidden;
+    padding: 0;
+    border: 0;
     border-radius: 0 0 1.15rem 1.15rem;
     background: var(--surface-solid);
+    cursor: zoom-in;
+
+    &:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: -3px;
+    }
 
     &::after {
       position: absolute;
@@ -307,11 +348,18 @@ export const Container = styled.section`
     img {
       display: block;
       width: 100%;
-      height: 100%;
-      /* Fill the normalized browser viewport edge-to-edge. */
-      object-fit: cover;
+      height: auto;
+      /* Preserve the complete project screenshot without cropping it. */
+      object-fit: contain;
       object-position: center;
       background: var(--surface-solid);
+      transition: transform 0.25s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover img {
+        transform: scale(1.025);
+      }
     }
   }
 
@@ -329,7 +377,7 @@ export const Container = styled.section`
     display: grid;
     min-width: 0;
     flex: 1;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0.75rem;
 
     button {
@@ -432,15 +480,18 @@ export const Container = styled.section`
     }
 
     .project-preview {
+      width: 100%;
       height: auto;
-      aspect-ratio: 16 / 9;
       order: 1;
       min-height: 0;
+      justify-self: stretch;
     }
   }
 
   @media (max-width: 560px) {
     .project-carousel {
+      width: 100%;
+      margin-top: 2rem;
       border-radius: 1.8rem;
     }
 
@@ -455,7 +506,6 @@ export const Container = styled.section`
 
     .project-preview {
       height: auto;
-      aspect-ratio: 16 / 9;
       min-height: 0;
       padding: 0.75rem;
       border-radius: 1.45rem;
@@ -487,6 +537,91 @@ export const Container = styled.section`
         width: 4.2rem;
         height: 4.2rem;
       }
+    }
+  }
+`;
+
+export const ImageModal = styled.div`
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.2rem, 3vw, 3.6rem);
+  background: rgba(20, 14, 42, 0.14);
+  backdrop-filter: blur(1.15rem);
+
+  .image-modal__dialog {
+    position: relative;
+    display: flex;
+    width: min(100%, 108rem);
+    max-height: calc(78dvh - 2.4rem);
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem;
+    border: 1px solid color-mix(in srgb, var(--green) 34%, var(--border));
+    border-radius: 1.5rem;
+    background: color-mix(in srgb, var(--surface-solid) 72%, transparent);
+    box-shadow: 0 1.4rem 4rem rgba(0, 0, 0, 0.22);
+  }
+
+  .image-modal__image {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: calc(78dvh - 4rem);
+    height: auto;
+    border-radius: 1rem;
+    object-fit: contain;
+  }
+
+  .image-modal__close {
+    position: absolute;
+    z-index: 1;
+    top: 1.25rem;
+    right: 1.25rem;
+    display: grid;
+    width: 4.2rem;
+    height: 4.2rem;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 50%;
+    background: rgba(8, 12, 24, 0.78);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: var(--green);
+      transform: scale(1.05);
+    }
+
+    &:focus-visible {
+      outline: 3px solid #ffffff;
+      outline-offset: 0.35rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    padding: 1rem;
+
+    .image-modal__dialog {
+      max-height: calc(82dvh - 2rem);
+      padding: 0.55rem;
+      border-radius: 1.1rem;
+    }
+
+    .image-modal__image {
+      max-height: calc(82dvh - 3.1rem);
+      border-radius: 0.7rem;
+    }
+
+    .image-modal__close {
+      top: 1rem;
+      right: 1rem;
+      width: 3.8rem;
+      height: 3.8rem;
     }
   }
 `;

@@ -1,4 +1,4 @@
-import { ArrowUpRight, BarChart3, BookOpen, BrainCircuit, CheckCircle2, Database, Target } from "lucide-react";
+import { ArrowUpRight, BarChart3, BookOpen, BrainCircuit, CheckCircle2, Target } from "lucide-react";
 import { m, useReducedMotion } from "framer-motion";
 import { Container } from "./styles";
 import { Reveal } from "../motion/Reveal";
@@ -6,13 +6,6 @@ import { Reveal } from "../motion/Reveal";
 const models = ["Support Vector Machine (SVM)", "Decision Tree"];
 const featureMethods = ["Correlation-based Feature Selection", "Recursive Feature Elimination (RFE)"];
 const comparisonMetrics = ["Accuracy", "Precision", "Recall", "F1-score"];
-const inputs = ["Android permissions", "API-call features", "DREBIN 215 dataset"];
-const reportedResults = [
-  { label: "DREBIN 215", value: "98%", detail: "Both models" },
-  { label: "Correlation", value: "93.5%", detail: "Decision Tree" },
-  { label: "Balanced set", value: "97.8%", detail: "SVM" },
-  { label: "RFE", value: "81.9%", detail: "Decision Tree" },
-];
 
 export function Research() {
   const prefersReducedMotion = useReducedMotion() ?? false;
@@ -23,7 +16,7 @@ export function Research() {
         <div className="section-heading">
           <div>
             <span className="eyebrow">05 / Research &amp; publications</span>
-            <h2 id="research-heading">Research with measurable outcomes.</h2>
+            <h2 id="research-heading">Research &amp; publications.</h2>
           </div>
           <p>
             A machine-learning study exploring practical ways to identify Android
@@ -59,23 +52,9 @@ export function Research() {
                 Correlation-based Feature Selection and RFE.
               </p>
             </div>
-
-            <div className="research-snapshot">
-              <div className="research-block-title"><BarChart3 size={16} aria-hidden="true" /> Reported accuracy snapshots</div>
-              <div className="snapshot-grid">
-                {reportedResults.map((result) => (
-                  <div className="snapshot-card" key={result.label}>
-                    <span>{result.label}</span>
-                    <strong>{result.value}</strong>
-                    <small>{result.detail}</small>
-                  </div>
-                ))}
-              </div>
-              <p className="snapshot-note">Accuracy varies with feature selection and dataset balancing; the paper compares all four metrics for each scenario.</p>
-            </div>
           </div>
 
-          <aside className="research-results" aria-label="Research models, methods, and results">
+          <aside className="research-results" aria-label="Research models and methods">
             <div className="research-result-group">
               <div className="research-block-title"><BrainCircuit size={16} aria-hidden="true" /> Machine-learning models</div>
               <div className="research-tags">
@@ -102,20 +81,6 @@ export function Research() {
               <p className="comparison-note">Each metric compares how well the two models distinguish malware from benign apps.</p>
             </div>
 
-            <div className="research-result-group">
-              <div className="research-block-title">Data signals</div>
-              <ul className="detail-list">
-                {inputs.map((item) => (
-                  <li key={item}><Database size={15} aria-hidden="true" /><span>{item}</span></li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="research-finding">
-              <span>Key finding</span>
-              <strong>Hybrid SVM + Decision Tree detection can combine precision with sensitivity.</strong>
-              <small>Reported results vary by feature-selection strategy and dataset balance.</small>
-            </div>
           </aside>
 
           <a className="research-link" href="#contact">

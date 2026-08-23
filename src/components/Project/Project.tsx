@@ -1,11 +1,13 @@
-import { useState } from "react";
-import { ArrowLeft, ArrowRight, Code2, ExternalLink } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { ArrowLeft, ArrowRight, Code2, ExternalLink, X } from "lucide-react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { Container } from "./styles";
+import { Container, ImageModal } from "./styles";
 import { Reveal } from "../motion/Reveal";
-import Deena from "../../assets/Deena.jpg";
-import MicrofinanceMonitor from "../../assets/MicrofinanceMonitor.jpg";
-import BudgetBuddy from "../../assets/budgetbuddy.jpg";
+import Deena from "../../assets/Deena.png";
+import MicrofinanceMonitor from "../../assets/MicroFinance_Monitor.png";
+import BudgetBuddy from "../../assets/budgetbuddy.png";
+import ResolveOps from "../../assets/resolveops.png";
 import Utmgo from "../../assets/Utmgo.jpg";
 
 type ProjectLink = {
@@ -55,7 +57,7 @@ const projects: ProjectDetails[] = [
     image: BudgetBuddy,
     imageAlt: "Budget Buddy personal finance dashboard",
     description:
-      "A personal finance platform for tracking daily income and expenses, setting category-level budgets, and receiving alerts when spending crosses a limit. Budget Buddy also manages lending and borrowing records so users can keep a clear view of money moving between people.",
+      "Budget Buddy is a personal-finance web app that brings daily income, expenses, budgets, lending, and borrowing into one dashboard. Users can record transactions, organize spending by category, set budget limits, and receive alerts before a category overspends. A financial overview and transaction history make it easier to understand cash flow, monitor commitments, and keep a clear record of money moving between people.",
     technologies: [
       "React",
       "Express.js",
@@ -71,6 +73,21 @@ const projects: ProjectDetails[] = [
         href: "https://budget-buddy.mywire.org/",
         label: "View Budget Buddy",
         type: "preview",
+      },
+    ],
+  },
+  {
+    title: "ResolveOps",
+    image: ResolveOps,
+    imageAlt: "ResolveOps incident operations dashboard",
+    description:
+      "ResolveOps is an incident operations platform designed to help teams respond to operational issues with clarity and speed. It centralizes incident tracking, on-call coordination, team management, and real-time status monitoring in one workspace. Teams can log and prioritize incidents, assign responders, track resolution progress, manage on-call roles, and review critical operational data from a unified dashboard to reduce response time, improve accountability, and keep incident communication organized.",
+    technologies: ["React", "Express.js", "MongoDB", "Docker"],
+    links: [
+      {
+        href: "https://github.com/musfiqur24/ResolveOps",
+        label: "View ResolveOps source on GitHub",
+        type: "source",
       },
     ],
   },
@@ -95,7 +112,42 @@ export function Project() {
   const prefersReducedMotion = useReducedMotion() ?? false;
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
+  const [selectedImageProject, setSelectedImageProject] = useState<ProjectDetails | null>(null);
+  const imageTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const closeImageButtonRef = useRef<HTMLButtonElement | null>(null);
   const activeProject = projects[activeIndex];
+  const projectProgressStyle = {
+    gridTemplateColumns: `repeat(${projects.length}, minmax(0, 1fr))`,
+  };
+
+  useEffect(() => {
+    if (!selectedImageProject) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const focusFrame = window.requestAnimationFrame(() => closeImageButtonRef.current?.focus());
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setSelectedImageProject(null);
+      }
+
+      // The close button is the dialog's only interactive element.
+      if (event.key === "Tab") {
+        event.preventDefault();
+        closeImageButtonRef.current?.focus();
+      }
+    };
+
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.cancelAnimationFrame(focusFrame);
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+      imageTriggerRef.current?.focus();
+    };
+  }, [selectedImageProject]);
 
   const showPrevious = () => {
     setDirection(-1);
@@ -113,6 +165,13 @@ export function Project() {
     setDirection(index > activeIndex ? 1 : -1);
     setActiveIndex(index);
   };
+
+  const openFullImage = (project: ProjectDetails, trigger: HTMLButtonElement) => {
+    imageTriggerRef.current = trigger;
+    setSelectedImageProject(project);
+  };
+
+  const closeFullImage = () => setSelectedImageProject(null);
 
   return (
     <Container id="project">
@@ -162,7 +221,14 @@ export function Project() {
               </div>
               <div className="project-preview">
                 <div className="browser-bar" aria-hidden="true"><span /><span /><span /></div>
-                <div className="project-image"><img src={project.image} alt={project.imageAlt} loading={index === 0 ? "eager" : "lazy"} /></div>
+                <button
+                  type="button"
+                  className="project-image"
+                  onClick={(event) => openFullImage(project, event.currentTarget)}
+                  aria-label={`Open full image for ${project.title}`}
+                >
+                  <img src={project.image} alt={project.imageAlt} loading={index === 0 ? "eager" : "lazy"} />
+                </button>
               </div>
             </m.article>
           ))}
@@ -175,6 +241,9 @@ export function Project() {
           aria-roledescription="carousel"
           aria-label="Featured projects"
         >
+          <span className="project-carousel-page project-carousel-page--three" aria-hidden="true" />
+          <span className="project-carousel-page project-carousel-page--four" aria-hidden="true" />
+
           <AnimatePresence initial={false} mode="wait">
             <m.article
               key={activeProject.title}
@@ -250,13 +319,18 @@ export function Project() {
                   <span />
                   <span />
                 </div>
-                <div className="project-image">
+                <button
+                  type="button"
+                  className="project-image"
+                  onClick={(event) => openFullImage(activeProject, event.currentTarget)}
+                  aria-label={`Open full image for ${activeProject.title}`}
+                >
                   <img
                     src={activeProject.image}
                     alt={activeProject.imageAlt}
                     loading={activeIndex === 0 ? "eager" : "lazy"}
                   />
-                </div>
+                </button>
               </div>
             </m.article>
           </AnimatePresence>
@@ -266,6 +340,7 @@ export function Project() {
               className="slide-progress"
               role="tablist"
               aria-label="Choose a featured project"
+              style={projectProgressStyle}
               onKeyDown={(event) => {
                 if (event.key === "ArrowRight") {
                   event.preventDefault();
@@ -320,6 +395,42 @@ export function Project() {
           </div>
         </section>
       </Reveal>
+
+      {typeof document !== "undefined" && createPortal(
+        selectedImageProject ? (
+          <ImageModal
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) closeFullImage();
+            }}
+          >
+            <div
+              className="image-modal__dialog"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="image-modal-title"
+            >
+              <h3 id="image-modal-title" className="sr-only">
+                Full image for {selectedImageProject.title}
+              </h3>
+              <button
+                type="button"
+                className="image-modal__close"
+                onClick={closeFullImage}
+                aria-label="Close full image"
+                ref={closeImageButtonRef}
+              >
+                <X size={22} aria-hidden="true" />
+              </button>
+              <img
+                className="image-modal__image"
+                src={selectedImageProject.image}
+                alt={selectedImageProject.imageAlt}
+              />
+            </div>
+          </ImageModal>
+        ) : null,
+        document.body
+      )}
     </Container>
   );
 }

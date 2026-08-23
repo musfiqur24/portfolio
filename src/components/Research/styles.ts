@@ -113,55 +113,6 @@ export const Container = styled.section`
     color: #ffffff;
   }
 
-  .research-snapshot {
-    margin-top: 2rem;
-    padding-top: 1.6rem;
-    border-top: 1px solid var(--border);
-  }
-
-  .snapshot-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.8rem;
-    margin-top: 1rem;
-  }
-
-  .snapshot-card {
-    display: grid;
-    gap: 0.3rem;
-    min-height: 8rem;
-    align-content: center;
-    padding: 0.9rem;
-    border: 1px solid var(--research-highlight-start);
-    border-radius: 0.85rem;
-    background: linear-gradient(135deg, var(--research-highlight-start), var(--research-highlight-end));
-    color: #ffffff;
-  }
-
-  .snapshot-card:nth-child(2),
-  .snapshot-card:nth-child(4) {
-    background: linear-gradient(135deg, var(--research-highlight-mid), var(--research-highlight-end));
-  }
-
-  .snapshot-card span,
-  .snapshot-card small {
-    color: rgba(255, 255, 255, 0.78);
-    font-size: 1rem;
-  }
-
-  .snapshot-card strong {
-    color: #ffffff;
-    font-size: 2rem;
-    letter-spacing: -0.04em;
-  }
-
-  .snapshot-note {
-    margin-top: 0.8rem;
-    color: var(--text-secondary);
-    font-size: 1.1rem;
-    line-height: 1.45;
-  }
-
   .research-results {
     display: grid;
     align-content: start;
@@ -231,37 +182,6 @@ export const Container = styled.section`
     line-height: 1.45;
   }
 
-  .research-finding {
-    display: grid;
-    gap: 0.5rem;
-    padding: 1.5rem 1.6rem;
-    border: 1px solid color-mix(in srgb, var(--green) 35%, var(--border));
-    border-left: 3px solid var(--green);
-    border-radius: 1.1rem;
-    background: linear-gradient(135deg, var(--research-highlight-start), var(--research-highlight-end));
-    color: #ffffff;
-    box-shadow: 0 1rem 2.8rem color-mix(in srgb, var(--green) 8%, transparent);
-  }
-
-  .research-finding span {
-    color: rgba(255, 255, 255, 0.82);
-    font-size: 1rem;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .research-finding strong {
-    font-size: 1.3rem;
-    line-height: 1.4;
-  }
-
-  .research-finding small {
-    color: rgba(255, 255, 255, 0.78);
-    font-size: 1.1rem;
-    line-height: 1.45;
-  }
-
   .research-link {
     position: absolute;
     right: 3.8rem;
@@ -280,10 +200,6 @@ export const Container = styled.section`
     .section-heading,
     .research-card {
       grid-template-columns: 1fr;
-    }
-
-    .snapshot-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .research-results {

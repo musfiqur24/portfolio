@@ -34,7 +34,7 @@ export function About() {
       <div className="about-layout">
         <Reveal direction="left">
           <div className="section-heading">
-            <span className="eyebrow">04 / Developer notes</span>
+            <span className="eyebrow">06 / Developer notes</span>
             <h2>Engineering calm behind complex systems.</h2>
             <p className="intro-copy">
               I&apos;m Musfiqur, a software engineer who enjoys turning ambitious ideas

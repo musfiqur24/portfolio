@@ -7,6 +7,7 @@ const navigationItems = [
   { href: "#project", label: "Work" },
   { href: "#about", label: "About" },
   { href: "#research", label: "Research" },
+  { href: "#certifications", label: "Certifications" },
   { href: "#contact", label: "Contact" },
 ];
 

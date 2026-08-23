@@ -6,6 +6,7 @@ import { About } from "../About/About";
 import { Contact } from "../Contact/Contact";
 import { Project } from "../Project/Project";
 import { TechStack } from "../TechStack/TechStack";
+import { Certifications } from "../Certifications/Certifications";
 import { Research } from "../Research/Research";
 import java from "../../assets/java.svg";
 import Experience from "../Experience/Experience";
@@ -151,6 +152,7 @@ export function Main() {
       <Project />
       <Experience />
       <TechStack />
+      <Certifications />
       <Research />
       <About />
       <Contact />
