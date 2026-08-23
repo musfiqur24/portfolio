@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, Code2, ExternalLink, X } from "lucide-react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { useLenis } from "lenis/dist/lenis-react";
 import { Container, ImageModal } from "./styles";
 import { Reveal } from "../motion/Reveal";
 import Deena from "../../assets/Deena.png";
@@ -110,6 +111,7 @@ const projects: ProjectDetails[] = [
 
 export function Project() {
   const prefersReducedMotion = useReducedMotion() ?? false;
+  const lenis = useLenis();
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [selectedImageProject, setSelectedImageProject] = useState<ProjectDetails | null>(null);
@@ -139,15 +141,17 @@ export function Project() {
     };
 
     document.body.style.overflow = "hidden";
+    lenis?.stop();
     document.addEventListener("keydown", handleKeyDown);
 
     return () => {
       window.cancelAnimationFrame(focusFrame);
       document.body.style.overflow = previousOverflow;
+      lenis?.start();
       document.removeEventListener("keydown", handleKeyDown);
       imageTriggerRef.current?.focus();
     };
-  }, [selectedImageProject]);
+  }, [lenis, selectedImageProject]);
 
   const showPrevious = () => {
     setDirection(-1);

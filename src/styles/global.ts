@@ -130,8 +130,7 @@ export const GlobalStyle = createGlobalStyle`
       }
 
       main [id^="tsparticles"] {
-        filter: saturate(1.25) contrast(1.28) drop-shadow(0 0 0.35rem rgba(31, 52, 84, 0.24));
-        opacity: 0.82;
+        opacity: 0.68;
       }
 
       main .about-layout,
@@ -208,7 +207,8 @@ export const GlobalStyle = createGlobalStyle`
 
   html {
     font-size: 62.5%;
-    scroll-behavior: smooth;
+    /* Lenis handles anchor and programmatic scrolling without competing with native CSS smooth-scroll. */
+    scroll-behavior: auto;
   }
 
   body {

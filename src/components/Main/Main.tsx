@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import Particles from "react-tsparticles";
 import { Container } from "./styles";
@@ -73,8 +74,11 @@ const backgroundIcons = [
 
 const particleOptions = {
   fullScreen: { enable: false },
-  detectRetina: true,
-  fpsLimit: 32,
+  // Keep this decorative layer inexpensive while the page is scrolling.
+  detectRetina: false,
+  fpsLimit: 24,
+  pauseOnBlur: true,
+  pauseOnOutsideViewport: true,
   interactivity: {
     events: {
       onClick: { enable: false },
@@ -85,14 +89,14 @@ const particleOptions = {
   particles: {
     move: {
       enable: true,
-      speed: 0.42,
+      speed: 0.24,
       direction: "none" as const,
       outMode: "out" as const,
     },
     number: {
       density: { enable: true, area: 850 },
-      limit: 72,
-      value: 52,
+      limit: 26,
+      value: 22,
     },
     opacity: {
       animation: { enable: false },
@@ -110,44 +114,30 @@ const particleOptions = {
     },
     size: {
       random: true,
-      value: 21,
+      value: 18,
     },
   },
 };
 
-const particleLayers = [
-  { id: "tsparticles-small", size: 8, value: 24 },
-  { id: "tsparticles-medium", size: 16, value: 24 },
-  { id: "tsparticles-large", size: 20, value: 20 },
-];
-
 export function Main() {
   const prefersReducedMotion = useReducedMotion() ?? false;
+  const [showParticles, setShowParticles] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 768px)");
+    const updateVisibility = () => setShowParticles(mediaQuery.matches);
+
+    updateVisibility();
+    mediaQuery.addEventListener("change", updateVisibility);
+
+    return () => mediaQuery.removeEventListener("change", updateVisibility);
+  }, []);
 
   return (
     <Container>
-      {!prefersReducedMotion &&
-        particleLayers.map((layer) => (
-          <Particles
-            id={layer.id}
-            key={layer.id}
-            options={{
-              ...particleOptions,
-              particles: {
-                ...particleOptions.particles,
-                number: {
-                  ...particleOptions.particles.number,
-                  limit: layer.value + 8,
-                  value: layer.value,
-                },
-                size: {
-                  random: false,
-                  value: layer.size,
-                },
-              },
-            }}
-          />
-        ))}
+      {!prefersReducedMotion && showParticles && (
+        <Particles id="tsparticles-background" options={particleOptions} />
+      )}
       <Hero />
       <Project />
       <Experience />

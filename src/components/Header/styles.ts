@@ -11,8 +11,8 @@ export const Container = styled.header`
   min-height: 7.2rem;
   padding: 1.1rem clamp(2rem, 6vw, 10rem);
   border-bottom: 1px solid var(--border);
-  background: rgba(9, 17, 31, 0.65);
-  backdrop-filter: blur(18px);
+  background: rgba(9, 17, 31, 0.82);
+  backdrop-filter: blur(10px);
 
   .logo {
     display: inline-flex;
@@ -194,6 +194,9 @@ export const Container = styled.header`
   }
 
   @media (max-width: 960px) {
+    background: rgba(9, 17, 31, 0.94);
+    backdrop-filter: none;
+
     nav {
       position: fixed;
       inset: 0;

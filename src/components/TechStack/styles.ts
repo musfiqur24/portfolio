@@ -64,7 +64,6 @@ export const Container = styled.section`
     transition:
       border-color 0.22s ease,
       box-shadow 0.22s ease;
-    will-change: transform;
 
     @media (hover: hover) and (pointer: fine) {
       &:hover {

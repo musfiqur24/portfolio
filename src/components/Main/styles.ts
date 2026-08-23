@@ -9,12 +9,13 @@ export const Container = styled.main`
   overflow: hidden;
 
   [id^="tsparticles"] {
-    position: absolute;
+    position: fixed;
     inset: 0;
     z-index: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0.86;
+    width: 100vw;
+    height: 100dvh;
+    contain: paint;
+    opacity: 0.58;
     pointer-events: none;
   }
 
@@ -23,11 +24,7 @@ export const Container = styled.main`
     z-index: 1;
   }
 
-  @media (max-width: 560px) {
+  @media (max-width: 767px) {
     padding-inline: 1.8rem;
-
-    [id^="tsparticles"] {
-      opacity: 0.62;
-    }
   }
 `;

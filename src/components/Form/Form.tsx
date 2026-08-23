@@ -1,10 +1,12 @@
 import { FormEvent, useState } from "react";
 import { useForm, ValidationError } from "@formspree/react";
+import { useLenis } from "lenis/dist/lenis-react";
 import validator from "validator";
 import { Container, ContainerSucces } from "./styles";
 
 export function Form() {
   const [state, handleSubmit] = useForm("xknkpqry");
+  const lenis = useLenis();
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
 
@@ -31,6 +33,12 @@ export function Form() {
             const prefersReducedMotion = window.matchMedia(
               "(prefers-reduced-motion: reduce)"
             ).matches;
+
+            if (lenis) {
+              lenis.scrollTo(0, { immediate: prefersReducedMotion });
+              return;
+            }
+
             window.scrollTo({
               top: 0,
               behavior: prefersReducedMotion ? "auto" : "smooth",
