@@ -45,7 +45,7 @@ export const Container = styled.section`
     position: relative;
     z-index: 1;
     width: min(100%, 132rem);
-    margin: 2.4rem auto 0;
+    margin: 6.5rem auto 0;
     overflow: visible;
     border: 1px solid color-mix(in srgb, var(--green) 24%, var(--border));
     border-radius: 2.6rem;
@@ -430,7 +430,7 @@ export const Container = styled.section`
   @media (max-width: 580px) {
     .certification-carousel {
       width: 100%;
-      margin-top: 2rem;
+      margin-top: 5rem;
       border-radius: 1.8rem;
     }
 

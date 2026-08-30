@@ -1,15 +1,94 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeft, ArrowRight, Code2, ExternalLink, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BarChart2,
+  Cloud,
+  Code2,
+  Database,
+  ExternalLink,
+  KeyRound,
+  Sparkles,
+  X,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
+import {
+  siDocker,
+  siExpress,
+  siFirebase,
+  siFlutter,
+  siGithubactions,
+  siJavascript,
+  siMongodb,
+  siNginx,
+  siNodedotjs,
+  siReact,
+  siSpringboot,
+  siTypescript,
+  type SimpleIcon,
+} from "simple-icons";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { useLenis } from "lenis/dist/lenis-react";
 import { Container, ImageModal } from "./styles";
 import { Reveal } from "../motion/Reveal";
 import Deena from "../../assets/Deena.png";
+import CloudMentor from "../../assets/cloudmentor.png";
 import MicrofinanceMonitor from "../../assets/MicroFinance_Monitor.png";
 import BudgetBuddy from "../../assets/budgetbuddy.png";
 import ResolveOps from "../../assets/resolveops.png";
 import Utmgo from "../../assets/Utmgo.jpg";
+
+type TechIconConfig =
+  | { type: "simple"; icon: SimpleIcon }
+  | { type: "lucide"; icon: LucideIcon; color: string };
+
+const techIconMap: Record<string, TechIconConfig> = {
+  React: { type: "simple", icon: siReact },
+  ReactJS: { type: "simple", icon: siReact },
+  TypeScript: { type: "simple", icon: siTypescript },
+  JavaScript: { type: "simple", icon: siJavascript },
+  "Node.js": { type: "simple", icon: siNodedotjs },
+  "Express.js": { type: "simple", icon: siExpress },
+  "OpenRouter API": { type: "lucide", icon: Sparkles, color: "#8B5CF6" },
+  MongoDB: { type: "simple", icon: siMongodb },
+  Docker: { type: "simple", icon: siDocker },
+  Nginx: { type: "simple", icon: siNginx },
+  "AWS Lambda": { type: "lucide", icon: Zap, color: "#FF9900" },
+  AWS: { type: "lucide", icon: Cloud, color: "#FF9900" },
+  "GitHub Actions CI/CD": { type: "simple", icon: siGithubactions },
+  "Java Spring Boot": { type: "simple", icon: siSpringboot },
+  "Spring Boot": { type: "simple", icon: siSpringboot },
+  Oracle: { type: "lucide", icon: Database, color: "#F80000" },
+  "Oracle Database": { type: "lucide", icon: Database, color: "#F80000" },
+  "Jaspersoft Studio": { type: "lucide", icon: BarChart2, color: "#00A3E0" },
+  "Passport.js OAuth": { type: "lucide", icon: KeyRound, color: "#34E27A" },
+  Flutter: { type: "simple", icon: siFlutter },
+  Firebase: { type: "simple", icon: siFirebase },
+};
+
+function renderTechIcon(name: string) {
+  const match = techIconMap[name];
+  if (!match) return null;
+
+  if (match.type === "simple") {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill={`#${match.icon.hex}`}
+        className="tech-icon"
+        aria-hidden="true"
+        style={{ color: `#${match.icon.hex}` }}
+      >
+        <path d={match.icon.path} />
+      </svg>
+    );
+  }
+
+  const LucideComp = match.icon;
+  return <LucideComp size={13} strokeWidth={2.2} className="tech-icon" aria-hidden="true" style={{ color: match.color }} />;
+}
 
 type ProjectLink = {
   href: string;
@@ -27,6 +106,30 @@ type ProjectDetails = {
 };
 
 const projects: ProjectDetails[] = [
+  {
+    title: "CloudMentor",
+    image: CloudMentor,
+    imageAlt: "CloudMentor AI-powered study workspace and dashboard",
+    description:
+      "CloudMentor is an AI-powered learning workspace that helps students understand difficult topics, turn uploaded study materials into interactive quizzes and flashcards, and build structured study plans. With secure accounts and private study history, learners can upload text files or searchable PDFs to generate level-based quizzes with answer auditing, active recall flashcards, and personalized study schedules.",
+    technologies: [
+      "React",
+      "Node.js",
+      "OpenRouter API",
+      "MongoDB",
+      "Docker",
+      "Nginx",
+      "AWS Lambda",
+      "GitHub Actions CI/CD",
+    ],
+    links: [
+      {
+        href: "https://github.com/musfiqur24/cloud_mentor",
+        label: "View CloudMentor source on GitHub",
+        type: "source",
+      },
+    ],
+  },
   {
     title: "Digital Education Enclave For All (DEENA)",
     image: Deena,
@@ -213,7 +316,12 @@ export function Project() {
                 <div className="project-stack">
                   <span className="stack-label">Built with</span>
                   <ul className="tech-list">
-                    {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+                    {project.technologies.map((technology) => (
+                      <li key={technology}>
+                        {renderTechIcon(technology)}
+                        <span>{technology}</span>
+                      </li>
+                    ))}
                   </ul>
                 </div>
                 <div className="project-links">
@@ -290,7 +398,10 @@ export function Project() {
                   <span className="stack-label">Built with</span>
                   <ul className="tech-list">
                     {activeProject.technologies.map((technology) => (
-                      <li key={technology}>{technology}</li>
+                      <li key={technology}>
+                        {renderTechIcon(technology)}
+                        <span>{technology}</span>
+                      </li>
                     ))}
                   </ul>
                 </div>

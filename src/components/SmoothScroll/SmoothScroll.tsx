@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const lenisOptions = {
   autoRaf: false,
-  anchors: { offset: -96 },
+  anchors: true,
   allowNestedScroll: true,
   lerp: 0.09,
   respectReducedMotion: true,

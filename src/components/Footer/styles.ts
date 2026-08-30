@@ -105,6 +105,10 @@ export const Container = styled.footer`
         object-fit: contain;
       }
 
+      &[aria-label*="GitHub"] img {
+        filter: brightness(0) invert(1);
+      }
+
       @media (hover: hover) and (pointer: fine) {
         &:hover {
           border-color: color-mix(in srgb, var(--green) 45%, transparent);

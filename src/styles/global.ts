@@ -29,64 +29,74 @@ export const GlobalStyle = createGlobalStyle`
     --shadow: 0 2.4rem 7rem rgba(0, 0, 0, 0.22);
 
     color-scheme: dark;
-    scroll-padding-top: 9.6rem;
+    scroll-padding-top: 7.2rem;
 
     &.light {
-      --black: #33254f;
-      --background: #f8f6ff;
-      --surface: rgba(222, 216, 245, 0.88);
-      --surface-solid: #ded8f5;
-      --card-bg: #ebe7fa;
-      --card-bg-hover: #d1c8ed;
-      --card-surface: #ebe7fa;
-      --border: rgba(61, 43, 102, 0.2);
-      --text-color: #33254f;
-      --text-secondary: #7257a8;
-      --green: #7257a8;
-      --green-strong: #5b428f;
-      --pink: #7257a8;
-      --blue: #7257a8;
-      --highlight-start: #7257a8;
-      --highlight-end: #4b367b;
-      --highlight-mid: #664b98;
-      --section-start: #ded8f5;
-      --section-end: #cfc5eb;
-      --section-accent-start: #7257a8;
-      --section-accent-end: #4b367b;
-      --research-highlight-start: #7257a8;
-      --research-highlight-end: #4b367b;
-      --research-highlight-mid: #664b98;
-      --shadow: 0 2rem 5.5rem rgba(29, 50, 82, 0.14);
+      --black: #18201b;
+      --background: #f7f4ee;
+      --surface: rgba(242, 236, 227, 0.88);
+      --surface-solid: #ede5da;
+      --card-bg: #f4efe6;
+      --card-bg-hover: #e7dfd2;
+      --card-surface: #fcfaf7;
+      --border: rgba(36, 50, 41, 0.14);
+      --text-color: #18201b;
+      --text-secondary: #58655e;
+      --green: #1b4332;
+      --green-strong: #143527;
+      --pink: #c86432;
+      --blue: #275543;
+      --highlight-start: #1b4332;
+      --highlight-end: #122d22;
+      --highlight-mid: #255943;
+      --section-start: #ede5da;
+      --section-end: #dfd6c7;
+      --section-accent-start: #1b4332;
+      --section-accent-end: #122d22;
+      --research-highlight-start: #1b4332;
+      --research-highlight-end: #122d22;
+      --research-highlight-mid: #255943;
+      --shadow: 0 1.8rem 4.8rem rgba(28, 38, 32, 0.08);
 
       color-scheme: light;
 
       body {
         background:
-          radial-gradient(circle at 8% 2%, rgba(222, 216, 245, 0.95), transparent 32%),
-          radial-gradient(circle at 86% 12%, rgba(114, 87, 168, 0.2), transparent 30%),
-          radial-gradient(circle at 52% 88%, rgba(61, 43, 102, 0.08), transparent 34%),
+          radial-gradient(circle at 8% 2%, rgba(237, 230, 218, 0.95), transparent 32%),
+          radial-gradient(circle at 86% 12%, rgba(27, 67, 50, 0.08), transparent 30%),
+          radial-gradient(circle at 52% 88%, rgba(200, 100, 50, 0.06), transparent 34%),
           var(--background);
+      }
+
+      button,
+      .button {
+        color: #ffffff;
+      }
+
+      ::selection {
+        background: #1b4332;
+        color: #fcfaf7;
       }
 
       header.header-fixed {
         background: linear-gradient(
           108deg,
-          #33254f 0%,
-          #4b367b 50%,
-          #7257a8 100%
+          #132e23 0%,
+          #1b4332 50%,
+          #255743 100%
         );
-        border-bottom-color: rgba(255, 255, 255, 0.28);
-        box-shadow: 0 0.9rem 2.4rem rgba(51, 37, 79, 0.28);
+        border-bottom-color: rgba(255, 255, 255, 0.22);
+        box-shadow: 0 0.9rem 2.4rem rgba(19, 46, 35, 0.22);
 
         .brand-mark {
           border-color: rgba(255, 255, 255, 0.42);
           background: rgba(255, 255, 255, 0.12);
-          color: #fbfaff;
+          color: #f7fbf8;
         }
 
         .brand-copy,
         .theme-toggle {
-          color: #fbfaff;
+          color: #f7fbf8;
         }
 
         .theme-toggle,
@@ -98,7 +108,7 @@ export const GlobalStyle = createGlobalStyle`
         .menu::before,
         .menu::after,
         .menu span {
-          background: #fbfaff;
+          background: #f7fbf8;
         }
 
         .theme-toggle:hover {
@@ -111,7 +121,7 @@ export const GlobalStyle = createGlobalStyle`
             color: rgba(255, 255, 255, 0.9);
 
             &::after {
-              background: #e9dcff;
+              background: #d4e7dc;
             }
 
             &.resume-link {
@@ -130,7 +140,7 @@ export const GlobalStyle = createGlobalStyle`
       }
 
       main [id^="tsparticles"] {
-        opacity: 0.68;
+        opacity: 0.5;
       }
 
       main .about-layout,
@@ -153,12 +163,12 @@ export const GlobalStyle = createGlobalStyle`
       }
 
       main .education-panel {
-        background: #ffffff;
+        background: #fcfaf7;
       }
 
       main .about-layout {
         background:
-          radial-gradient(circle at 0% 0%, rgba(114, 87, 168, 0.13), transparent 34rem),
+          radial-gradient(circle at 0% 0%, rgba(27, 67, 50, 0.07), transparent 34rem),
           var(--surface-solid);
       }
 
@@ -182,19 +192,48 @@ export const GlobalStyle = createGlobalStyle`
       main .portrait-frame {
         border-color: var(--border);
         background:
-          linear-gradient(145deg, #ebe7fa, #c6bbe5 55%, #b3a4d4),
+          linear-gradient(145deg, #f4efe6, #ded5c5 55%, #ccc0ae),
           var(--card-bg);
         box-shadow: var(--shadow);
       }
 
+      main .project-preview {
+        border-color: rgba(27, 67, 50, 0.26);
+        background: linear-gradient(
+          145deg,
+          #153628,
+          #23533e 60%,
+          #1b4332
+        );
+        box-shadow: 0 1.8rem 4.5rem rgba(24, 34, 28, 0.14);
+      }
+
+      main .carousel-controls button,
+      main .certification-controls button {
+        border-color: rgba(27, 67, 50, 0.28);
+        background: #1b4332;
+        color: #ffffff;
+        box-shadow: 0 0.8rem 2rem rgba(27, 67, 50, 0.18);
+
+        &:hover {
+          border-color: #143527;
+          background: #143527;
+          color: #ffffff;
+        }
+      }
+
       main .visual-note {
         border-color: var(--border);
-        background: #f8f6ff;
+        background: #fcfaf7;
         box-shadow: var(--shadow);
       }
 
       footer.footer {
-        background: rgba(248, 246, 255, 0.92);
+        background: rgba(247, 244, 238, 0.94);
+
+        .social-media a[aria-label*="GitHub"] img {
+          filter: none;
+        }
       }
     }
   }

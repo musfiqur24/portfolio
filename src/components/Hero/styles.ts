@@ -158,9 +158,9 @@ export const Container = styled.section`
     min-height: 5.2rem;
     padding: 0 2.1rem;
     border-radius: 1rem;
-    background: #7257a8;
-    color: #ffffff;
-    box-shadow: 0 1.4rem 3rem rgba(66, 220, 160, 0.17);
+    background: var(--green);
+    color: inherit;
+    box-shadow: 0 1.4rem 3rem rgba(27, 67, 50, 0.18);
     font-size: 1.45rem;
   }
 

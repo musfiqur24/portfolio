@@ -40,7 +40,7 @@ export const Container = styled.section`
     position: relative;
     z-index: 1;
     width: calc(100% - clamp(1.6rem, 3vw, 3.2rem));
-    margin: 2.4rem auto 0;
+    margin: 6.5rem auto 0;
     overflow: visible;
     border: 1px solid color-mix(in srgb, var(--green) 24%, var(--border));
     border-radius: 2.6rem;
@@ -143,14 +143,14 @@ export const Container = styled.section`
   .project-deck-card {
     .tech-list li,
     .project-links a {
-      border-color: #8e7dff;
-      background: #7257a8;
+      border-color: var(--highlight-start);
+      background: var(--green);
       color: #ffffff;
     }
 
     .project-links a:hover {
-      border-color: #a997ff;
-      background: #624693;
+      border-color: var(--highlight-mid);
+      background: var(--green-strong);
       color: #ffffff;
     }
   }
@@ -235,13 +235,36 @@ export const Container = styled.section`
     gap: 0.65rem;
 
     li {
-      padding: 0.58rem 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.52rem 0.95rem;
       border: 1px solid color-mix(in srgb, var(--green) 22%, var(--border));
       border-radius: 999px;
       background: color-mix(in srgb, var(--green) 8%, transparent);
       color: var(--text-secondary);
       font-size: 1.12rem;
       font-weight: 600;
+      line-height: 1;
+
+      .tech-icon {
+        width: 1.3rem;
+        height: 1.3rem;
+        flex: 0 0 auto;
+      }
+
+      svg.tech-icon {
+        /* brand fill color is set inline — don't override */
+      }
+
+      .lucide.tech-icon {
+        fill: none;
+        /* brand stroke color is set inline — don't override */
+      }
+
+      img.tech-icon {
+        object-fit: contain;
+      }
     }
   }
 
@@ -284,14 +307,14 @@ export const Container = styled.section`
     align-self: center;
     justify-self: end;
     padding: 1rem;
-    border: 1px solid color-mix(in srgb, var(--pink) 42%, var(--border));
+    border: 1px solid color-mix(in srgb, var(--green) 34%, var(--border));
     border-radius: 2rem;
     background: linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--pink) 76%, #ff3f8d),
-      color-mix(in srgb, var(--green) 32%, #ff3f8d)
+      145deg,
+      color-mix(in srgb, var(--green) 24%, var(--card-bg-hover)),
+      color-mix(in srgb, var(--green) 12%, var(--card-surface))
     );
-    box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.16);
+    box-shadow: 0 2rem 4.5rem rgba(0, 0, 0, 0.16);
   }
 
   .browser-bar {
@@ -491,7 +514,7 @@ export const Container = styled.section`
   @media (max-width: 560px) {
     .project-carousel {
       width: 100%;
-      margin-top: 2rem;
+      margin-top: 5rem;
       border-radius: 1.8rem;
     }
 
