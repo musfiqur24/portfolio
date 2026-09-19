@@ -25,6 +25,15 @@ export const Container = styled.main`
   }
 
   @media (max-width: 767px) {
-    padding-inline: 1.8rem;
+    width: 100%;
+    padding-inline: 1.4rem;
+
+    [id^="tsparticles"] {
+      opacity: 0.42;
+    }
+  }
+
+  @media (max-width: 380px) {
+    padding-inline: 1rem;
   }
 `;

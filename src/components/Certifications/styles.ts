@@ -448,9 +448,11 @@ export const Container = styled.section`
     }
 
     .certification-carousel-footer {
-      gap: 1rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.8rem;
       margin-top: 1rem;
-      padding: 0 1.6rem 1.5rem;
+      padding: 0 1.25rem 1.25rem;
     }
 
     .certification-progress {

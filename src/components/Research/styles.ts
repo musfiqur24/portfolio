@@ -215,4 +215,16 @@ export const Container = styled.section`
       margin-top: -1rem;
     }
   }
+
+  @media (max-width: 560px) {
+    .research-card {
+      gap: 2.2rem;
+      padding: 1.5rem;
+      border-radius: 1.4rem;
+    }
+
+    .metric-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 `;

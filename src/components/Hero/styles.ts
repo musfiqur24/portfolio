@@ -427,11 +427,11 @@ export const Container = styled.section`
     padding: 10.5rem 0 5rem;
 
     h1 {
-      font-size: clamp(4rem, 12vw, 5.4rem);
+      font-size: clamp(3.4rem, 10.5vw, 4.4rem);
     }
 
     .hero-description {
-      font-size: 1.7rem;
+      font-size: 1.5rem;
     }
 
     .hero-actions {
@@ -448,8 +448,10 @@ export const Container = styled.section`
     }
 
     .visual-parallax {
+      width: 100%;
       min-height: inherit;
-      border-radius: 2.2rem;
+      border: 1px solid color-mix(in srgb, var(--green) 28%, var(--border));
+      border-radius: 1.4rem;
     }
 
     .portrait-frame {

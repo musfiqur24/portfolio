@@ -160,8 +160,8 @@ export const Container = styled.div`
 
     form {
       gap: 1.7rem;
-      padding: 2.2rem;
-      border-radius: 2rem;
+      padding: 1.6rem;
+      border-radius: 1.4rem;
     }
 
     textarea {

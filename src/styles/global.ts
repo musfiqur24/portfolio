@@ -344,6 +344,76 @@ export const GlobalStyle = createGlobalStyle`
     border: 0;
   }
 
+  @media (max-width: 560px) {
+    html {
+      font-size: 60%;
+    }
+
+    body {
+      width: 100%;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    img,
+    svg,
+    video,
+    canvas {
+      max-width: 100%;
+    }
+
+    main > section,
+    main .section-heading,
+    main .project-carousel,
+    main .certification-carousel,
+    main .about-layout,
+    main .education-panel,
+    main .experience-list,
+    main .technology-groups,
+    main .research-card,
+    main .contact-layout,
+    main .contact-panel,
+    main form {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    main h1 {
+      font-size: clamp(3.4rem, 10.5vw, 4.4rem) !important;
+      line-height: 1.02;
+    }
+
+    main .section-heading h2,
+    main .contact-heading h2 {
+      font-size: clamp(2.6rem, 8.5vw, 3.5rem) !important;
+      line-height: 1.08;
+    }
+
+    main h3 {
+      font-size: clamp(2rem, 7vw, 2.7rem);
+      line-height: 1.12;
+    }
+
+    main .project-carousel,
+    main .certification-carousel,
+    main .about-layout,
+    main .education-panel,
+    main .technology-group,
+    main .research-card,
+    main .contact-panel,
+    main form {
+      border: 1px solid color-mix(in srgb, var(--green) 28%, var(--border));
+      border-radius: 1.4rem;
+    }
+
+    main p,
+    main a,
+    main span {
+      max-width: 100%;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

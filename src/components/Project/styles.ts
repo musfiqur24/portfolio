@@ -161,7 +161,7 @@ export const Container = styled.section`
 
   .project-slide {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(28rem, 0.75fr);
+    grid-template-columns: minmax(0, 1.08fr) minmax(32rem, 0.92fr);
     gap: clamp(2rem, 3vw, 4rem);
     height: 40rem;
     min-height: 0;
@@ -299,16 +299,16 @@ export const Container = styled.section`
 
   .project-preview {
     display: flex;
-    width: min(100%, 50rem);
+    width: min(100%, 58rem);
     min-width: 0;
     height: auto;
     min-height: 0;
     flex-direction: column;
     align-self: center;
     justify-self: end;
-    padding: 1rem;
+    padding: 0.85rem;
     border: 1px solid color-mix(in srgb, var(--green) 34%, var(--border));
-    border-radius: 2rem;
+    border-radius: 0.8rem;
     background: linear-gradient(
       145deg,
       color-mix(in srgb, var(--green) 24%, var(--card-bg-hover)),
@@ -319,16 +319,16 @@ export const Container = styled.section`
 
   .browser-bar {
     display: flex;
-    height: 3.1rem;
+    height: 1.35rem;
     align-items: center;
-    gap: 0.65rem;
-    padding: 0 1.35rem;
-    border-radius: 1.15rem 1.15rem 0 0;
+    gap: 0.32rem;
+    padding: 0 0.65rem;
+    border-radius: 0.55rem 0.55rem 0 0;
     background: var(--black);
 
     span {
-      width: 0.82rem;
-      height: 0.82rem;
+      width: 0.42rem;
+      height: 0.42rem;
       border-radius: 50%;
       background: #ff754f;
 
@@ -351,7 +351,7 @@ export const Container = styled.section`
     overflow: hidden;
     padding: 0;
     border: 0;
-    border-radius: 0 0 1.15rem 1.15rem;
+    border-radius: 0 0 0.55rem 0.55rem;
     background: var(--surface-solid);
     cursor: zoom-in;
 
@@ -376,12 +376,80 @@ export const Container = styled.section`
       object-fit: contain;
       object-position: center;
       background: var(--surface-solid);
-      transition: transform 0.25s ease;
+      backface-visibility: hidden;
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      &:hover img {
-        transform: scale(1.025);
+    .image-count {
+      position: absolute;
+      z-index: 1;
+      right: 1rem;
+      bottom: 1rem;
+      padding: 0.45rem 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      background: rgba(8, 12, 24, 0.78);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+  }
+
+  .project-image-slider {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0 0 1.15rem 1.15rem;
+    background: var(--surface-solid);
+
+    .project-image {
+      aspect-ratio: 16 / 7;
+      border-radius: 0;
+
+      img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        will-change: opacity;
+      }
+    }
+  }
+
+  .preview-dots {
+    position: absolute;
+    z-index: 3;
+    bottom: 1.1rem;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(8, 12, 24, 0.64);
+    transform: translateX(-50%);
+
+    button {
+      width: 0.85rem;
+      height: 0.85rem;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.62);
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+
+      &.is-active {
+        background: var(--green);
+        box-shadow: 0 0 0 0.3rem color-mix(in srgb, var(--green) 22%, transparent);
+        transform: scale(1.18);
+      }
+
+      &:focus-visible {
+        outline: 2px solid #ffffff;
+        outline-offset: 0.25rem;
       }
     }
   }
@@ -520,23 +588,23 @@ export const Container = styled.section`
 
     .project-slide {
       gap: 2rem;
-      padding: 1.6rem;
+      padding: 1.25rem;
     }
 
     h3 {
-      font-size: 2.65rem;
+      font-size: clamp(2.1rem, 7vw, 2.65rem);
     }
 
     .project-preview {
       height: auto;
       min-height: 0;
-      padding: 0.75rem;
-      border-radius: 1.45rem;
+      padding: 0.85rem;
+      border-radius: 0.8rem;
     }
 
-    .browser-bar {
-      height: 2.65rem;
-      padding: 0 1.05rem;
+    .preview-dots {
+      bottom: 0.75rem;
+      gap: 0.6rem;
     }
 
     .project-links {
@@ -544,8 +612,10 @@ export const Container = styled.section`
     }
 
     .carousel-footer {
-      gap: 1.4rem;
-      padding: 0 1.6rem 1.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1rem;
+      padding: 0 1.25rem 1.25rem;
     }
 
     .slide-progress {
@@ -588,7 +658,17 @@ export const ImageModal = styled.div`
     box-shadow: 0 1.4rem 4rem rgba(0, 0, 0, 0.22);
   }
 
+  .image-modal__stage {
+    display: grid;
+    width: 100%;
+    height: calc(78dvh - 4rem);
+    place-items: center;
+    overflow: hidden;
+    border-radius: 1rem;
+  }
+
   .image-modal__image {
+    grid-area: 1 / 1;
     display: block;
     width: auto;
     max-width: 100%;
@@ -596,6 +676,53 @@ export const ImageModal = styled.div`
     height: auto;
     border-radius: 1rem;
     object-fit: contain;
+  }
+
+  .image-modal__arrow {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    display: grid;
+    width: 4.6rem;
+    height: 4.6rem;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 50%;
+    background: rgba(8, 12, 24, 0.78);
+    color: #ffffff;
+    cursor: pointer;
+    transform: translateY(-50%);
+
+    &:hover {
+      background: var(--green);
+    }
+
+    &:focus-visible {
+      outline: 3px solid #ffffff;
+      outline-offset: 0.35rem;
+    }
+  }
+
+  .image-modal__arrow--previous {
+    left: 1.5rem;
+  }
+
+  .image-modal__arrow--next {
+    right: 1.5rem;
+  }
+
+  .image-modal__count {
+    position: absolute;
+    bottom: 1.4rem;
+    left: 50%;
+    padding: 0.55rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(8, 12, 24, 0.82);
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    transform: translateX(-50%);
   }
 
   .image-modal__close {
@@ -638,6 +765,23 @@ export const ImageModal = styled.div`
     .image-modal__image {
       max-height: calc(82dvh - 3.1rem);
       border-radius: 0.7rem;
+    }
+
+    .image-modal__stage {
+      height: calc(82dvh - 3.1rem);
+    }
+
+    .image-modal__arrow {
+      width: 4rem;
+      height: 4rem;
+    }
+
+    .image-modal__arrow--previous {
+      left: 1rem;
+    }
+
+    .image-modal__arrow--next {
+      right: 1rem;
     }
 
     .image-modal__close {

@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import Particles from "react-tsparticles";
 import { Container } from "./styles";
@@ -121,21 +120,10 @@ const particleOptions = {
 
 export function Main() {
   const prefersReducedMotion = useReducedMotion() ?? false;
-  const [showParticles, setShowParticles] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(min-width: 768px)");
-    const updateVisibility = () => setShowParticles(mediaQuery.matches);
-
-    updateVisibility();
-    mediaQuery.addEventListener("change", updateVisibility);
-
-    return () => mediaQuery.removeEventListener("change", updateVisibility);
-  }, []);
 
   return (
     <Container>
-      {!prefersReducedMotion && showParticles && (
+      {!prefersReducedMotion && (
         <Particles id="tsparticles-background" options={particleOptions} />
       )}
       <Hero />

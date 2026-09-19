@@ -158,9 +158,14 @@ export const Container = styled.section`
   }
 
   @media (max-width: 480px) {
+    .about-layout {
+      padding: 1.5rem;
+      border-radius: 1.4rem;
+    }
+
     .education-panel {
-      padding: 1.7rem;
-      border-radius: 1.6rem;
+      padding: 1.4rem;
+      border-radius: 1.4rem;
     }
 
     .education-grid {

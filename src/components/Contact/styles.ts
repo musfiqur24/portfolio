@@ -244,8 +244,8 @@ export const Container = styled.section`
     }
 
     .contact-panel {
-      padding: 2.2rem;
-      border-radius: 2rem;
+      padding: 1.6rem;
+      border-radius: 1.4rem;
     }
 
     .contact-card {

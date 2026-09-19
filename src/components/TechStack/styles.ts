@@ -216,8 +216,8 @@ export const Container = styled.section`
 
   @media (max-width: 390px) {
     .technology-group {
-      padding: 1.55rem;
-      border-radius: 1.55rem;
+      padding: 1.35rem;
+      border-radius: 1.4rem;
     }
 
     .technology-list {
