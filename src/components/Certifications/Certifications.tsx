@@ -167,12 +167,6 @@ export function Certifications() {
           </div>
         </Reveal>
 
-        <Reveal direction="right" delay={0.08}>
-          <p>
-            Verified expertise across payments, CRM, integrations, data architecture,
-            and reporting.
-          </p>
-        </Reveal>
       </div>
 
       <Reveal delay={0.1}>

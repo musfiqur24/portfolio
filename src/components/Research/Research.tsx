@@ -18,10 +18,6 @@ export function Research() {
             <span className="eyebrow">05 / Research &amp; publications</span>
             <h2 id="research-heading">Research &amp; publications.</h2>
           </div>
-          <p>
-            A machine-learning study exploring practical ways to identify Android
-            malware from permissions and API-call behavior.
-          </p>
         </div>
       </Reveal>
 

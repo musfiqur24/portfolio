@@ -231,4 +231,31 @@ export const Container = styled.section`
       grid-template-columns: 1fr;
     }
   }
+  html.light && .research-card {
+    background: #fffcf7;
+    border-color: #ddd8cd;
+    box-shadow: 0 0.8rem 2.4rem rgba(60, 49, 30, 0.07);
+  }
+  html.light && .research-objective {
+    background: #f5eedf;
+    border: 0;
+    border-inline-start: 3px solid #a57639;
+    border-radius: 0 0.8rem 0.8rem 0;
+  }
+  html.light && .research-objective p { color: #403a30; }
+  html.light && .research-objective .research-block-title { color: #745327; }
+  html.light && .research-tags span {
+    background: #e8f2ee;
+    color: #214e42;
+    border-color: #c8ded4;
+    border-radius: 999px;
+  }
+  html.light && .metric-grid span {
+    background: transparent;
+    color: #303f46;
+    border: 0;
+    border-bottom: 1px solid #d8deda;
+    border-radius: 0;
+    padding-inline: 0;
+  }
 `;

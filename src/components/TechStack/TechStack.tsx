@@ -134,12 +134,6 @@ export function TechStack() {
           </div>
         </Reveal>
 
-        <Reveal direction="right" delay={0.08}>
-          <p className="section-summary">
-            Languages, interfaces, APIs, data, and infrastructure arranged in the
-            same order I use to turn a commit into a dependable product.
-          </p>
-        </Reveal>
       </div>
 
       <div className="toolkit-layout">
