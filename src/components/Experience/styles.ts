@@ -4,12 +4,7 @@ export const Container = styled.section`
   margin-top: 12rem;
 
   .section-heading {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 3rem;
-    padding: 0 0 2.4rem;
-    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.4rem;
 
     .eyebrow {
       display: inline-block;
@@ -23,80 +18,85 @@ export const Container = styled.section`
 
     h2 {
       color: var(--text-color);
-      font-size: clamp(3.3rem, 4vw, 5rem);
+      font-size: clamp(2.8rem, 3.35vw, 4.2rem);
       letter-spacing: -0.05em;
-      line-height: 1;
-    }
-
-    p {
-      max-width: 44rem;
-      color: var(--text-secondary);
-      font-size: 1.55rem;
-      line-height: 1.65;
+      line-height: 1.08;
     }
   }
 
   .experience-list {
+    position: relative;
     display: grid;
     gap: 1.4rem;
-    margin-top: 2.2rem;
+    margin-top: 1.6rem;
+    padding-left: 3rem;
+
+    &::before {
+      position: absolute;
+      top: 3.2rem;
+      bottom: 3.2rem;
+      left: 0.65rem;
+      width: 1px;
+      background: color-mix(in srgb, var(--green) 25%, var(--border));
+      content: "";
+    }
   }
 
-  @media (max-width: 700px) {
-    margin-top: 9rem;
-
-    .section-heading {
-      display: grid;
-      gap: 1.2rem;
+  @media (max-width: 560px) {
+    .experience-list {
+      padding-left: 2rem;
     }
   }
 `;
 
 export const Card = styled.article`
-  display: grid;
-  grid-template-columns: 7.2rem minmax(0, 1fr);
   position: relative;
-  overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 1.9rem;
+  border-radius: 1.4rem;
   background: var(--card-surface);
-  box-shadow: 0 1.8rem 4.5rem rgba(0, 0, 0, 0.13);
-  transition:
-    border-color 0.24s ease,
-    background-color 0.24s ease,
-    box-shadow 0.24s ease;
+  box-shadow: 0 0.4rem 1.8rem rgba(0, 0, 0, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
+  &::before {
+    position: absolute;
+    top: 2.8rem;
+    left: -2.85rem;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid var(--background);
+    border-radius: 50%;
+    background: var(--text-secondary);
+    box-shadow: 0 0 0 1px var(--border);
+    content: "";
+  }
+
+  &[data-current="true"] {
+    border-color: color-mix(in srgb, var(--green) 30%, var(--border));
+    background: linear-gradient(110deg, color-mix(in srgb, var(--green) 4%, var(--card-surface)), var(--card-surface) 70%);
+
+    &::before {
+      background: var(--green);
+      box-shadow: 0 0 0 0.4rem color-mix(in srgb, var(--green) 12%, var(--background));
+    }
+  }
+
+  &:hover,
   &[data-open="true"] {
-    border-color: color-mix(in srgb, var(--green) 44%, var(--border));
-    background: color-mix(in srgb, var(--card-bg-hover) 72%, var(--card-bg));
-    box-shadow: 0 2.2rem 5.5rem rgba(0, 0, 0, 0.18);
+    border-color: color-mix(in srgb, var(--green) 45%, var(--border));
   }
 
-  .role-index {
-    display: grid;
-    place-items: center;
-    align-content: start;
-    padding-top: 3.3rem;
-    border-right: 1px solid rgba(255, 255, 255, 0.2);
-    background: linear-gradient(180deg, var(--section-accent-start), var(--section-accent-end));
-    color: #ffffff;
-    font-size: 1.25rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-  }
-
-  .role-content {
+  .role-content,
+  .role-heading {
     min-width: 0;
   }
 
   .role-summary {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    position: relative;
-    min-height: 14.8rem;
-    gap: 2.4rem;
-    padding: clamp(2.2rem, 3.2vw, 3.5rem);
+    gap: 2rem;
+    padding: 1.8rem 2.2rem;
   }
 
   .drawer-trigger {
@@ -104,16 +104,21 @@ export const Card = styled.article`
     z-index: 1;
     inset: 0;
     width: 100%;
-    margin: 0;
     border: 0;
-    border-radius: inherit;
+    border-radius: 1.4rem;
     background: transparent;
     color: inherit;
-    cursor: pointer;
+
+    &:hover,
+    &:active {
+      transform: none;
+      box-shadow: none;
+      filter: none;
+    }
 
     &:focus-visible {
       outline: 2px solid var(--green);
-      outline-offset: -0.55rem;
+      outline-offset: 0.3rem;
     }
   }
 
@@ -122,80 +127,95 @@ export const Card = styled.article`
     pointer-events: none;
   }
 
-  .role-heading {
-    min-width: 0;
-  }
-
-  .role-label {
-    display: inline-block;
-    margin-bottom: 0.8rem;
-    color: var(--green);
-    font-size: 1.1rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  h3 {
-    max-width: 50rem;
-    color: var(--text-color);
-    font-size: clamp(2rem, 2.5vw, 2.8rem);
-    letter-spacing: -0.035em;
-    line-height: 1.15;
+  .role-company-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem 1rem;
   }
 
   h4 {
-    margin-top: 0.65rem;
     color: var(--text-secondary);
-    font-size: 1.45rem;
-    font-weight: 500;
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.4;
   }
 
-  .role-actions {
-    display: flex;
+  .role-label {
+    display: inline-flex;
     align-items: center;
-    justify-content: flex-end;
-    min-width: 20rem;
-    gap: 1.7rem;
+    gap: 0.5rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 0.5rem;
+    background: color-mix(in srgb, var(--green) 9%, transparent);
+    color: var(--green);
+    font-size: 0.95rem;
+    font-weight: 700;
+
+    &::before {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: currentColor;
+      content: "";
+    }
+  }
+
+  h3 {
+    margin-top: 0.6rem;
+    color: var(--text-color);
+    font-size: clamp(1.9rem, 2.1vw, 2.6rem);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
   }
 
   .role-meta {
-    display: grid;
-    min-width: 17rem;
-    gap: 0.45rem;
-    align-content: start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.6rem;
+    margin-top: 0.9rem;
     color: var(--text-secondary);
-    font-size: 1.2rem;
-    line-height: 1.45;
-    text-align: right;
+    font-size: 1.12rem;
+    line-height: 1.5;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    svg {
+      flex-shrink: 0;
+      opacity: 0.75;
+    }
+  }
+
+  .role-actions {
+    flex-shrink: 0;
   }
 
   .drawer-indicator {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-width: 4rem;
-    gap: 0.75rem;
-    padding: 1rem 1.15rem;
-    border: 1px solid var(--highlight-start);
-    border-radius: 999px;
-    background: linear-gradient(135deg, var(--section-accent-start), var(--section-accent-end));
-    color: #ffffff;
-    font-size: 1.08rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    line-height: 1;
-    text-transform: uppercase;
+    gap: 1rem;
+    color: var(--green);
+    font-size: 1.15rem;
+    font-weight: 600;
     white-space: nowrap;
 
     svg {
-      flex: 0 0 auto;
-      transition: transform 0.28s ease;
+      box-sizing: content-box;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      transition: transform 0.25s ease, background-color 0.25s ease;
     }
   }
 
   &[data-open="true"] .drawer-indicator svg {
     transform: rotate(180deg);
+    background: color-mix(in srgb, var(--green) 8%, transparent);
   }
 
   .role-drawer {
@@ -203,132 +223,82 @@ export const Card = styled.article`
   }
 
   .drawer-inner {
-    padding: 0 clamp(2.2rem, 3.2vw, 3.5rem) clamp(2.4rem, 3.2vw, 3.4rem);
+    padding: 0 2.2rem 2rem;
   }
 
   .drawer-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
-    padding-top: 2.15rem;
-    border-top: 1px solid color-mix(in srgb, var(--border) 84%, transparent);
-    color: var(--text-secondary);
-    font-size: 1.05rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    gap: 1rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-color);
+    font-size: 1.1rem;
+    font-weight: 650;
 
     span:last-child {
-      color: var(--green);
-      letter-spacing: 0.06em;
-      white-space: nowrap;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      font-weight: 500;
     }
   }
 
   ul {
     display: grid;
-    gap: 0.9rem;
-    margin-top: 1.65rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem 2rem;
+    margin-top: 1.2rem;
 
     li {
       position: relative;
-      padding-left: 1.9rem;
+      padding-left: 1.4rem;
       color: var(--text-secondary);
-      font-size: 1.45rem;
-      line-height: 1.6;
+      font-size: 1.3rem;
+      line-height: 1.65;
 
       &::before {
         position: absolute;
-        top: 0.7rem;
+        top: 0.85rem;
         left: 0;
-        width: 0.65rem;
-        height: 0.65rem;
-        border-radius: 999px;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
         background: var(--green);
         content: "";
-        box-shadow: 0 0 0 0.35rem color-mix(in srgb, var(--green) 12%, transparent);
       }
     }
   }
 
   @media (max-width: 700px) {
-    grid-template-columns: 4.8rem minmax(0, 1fr);
-
-    .role-index {
-      padding-top: 2.8rem;
-    }
-
     .role-summary {
-      align-items: start;
-      gap: 1.6rem;
-    }
-
-    .role-actions {
-      display: grid;
-      justify-items: end;
-      min-width: 0;
+      align-items: flex-start;
       gap: 1rem;
-    }
-
-    .role-meta {
-      grid-template-columns: repeat(2, minmax(0, max-content));
-      gap: 0.8rem 1.2rem;
-      min-width: 0;
-      text-align: left;
-    }
-  }
-
-  @media (max-width: 480px) {
-    grid-template-columns: 1fr;
-
-    .role-index {
-      display: flex;
-      align-items: center;
-      padding: 1.2rem 1.8rem;
-      border-right: 0;
-      border-bottom: 1px solid color-mix(in srgb, var(--green) 24%, var(--border));
-      background: linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--green) 13%, transparent),
-        transparent 40%
-      );
-    }
-
-    .role-summary {
-      display: grid;
-      min-height: 0;
-      gap: 1.8rem;
-      padding-top: 2rem;
-    }
-
-    .role-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-    }
-
-    .role-meta {
-      grid-template-columns: 1fr;
+      padding: 1.6rem;
     }
 
     .drawer-indicator {
-      padding: 0.95rem;
-
       span {
         display: none;
       }
     }
 
     .drawer-inner {
-      padding-bottom: 2.5rem;
+      padding: 0 1.6rem 1.6rem;
     }
 
-    .drawer-heading {
-      align-items: start;
-      display: grid;
-      gap: 0.5rem;
+    ul {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    &::before {
+      left: -1.85rem;
+    }
+
+    .role-label {
+      font-size: 1rem;
     }
   }
 
@@ -337,16 +307,5 @@ export const Card = styled.article`
     .drawer-indicator svg {
       transition: none;
     }
-  }
-
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
   }
 `;

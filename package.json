@@ -29,9 +29,10 @@
   },
   "scripts": {
     "postinstall": "node scripts/patch-cra-deprecations.cjs",
-    "prestart": "node scripts/patch-cra-deprecations.cjs",
+    "prestart": "node scripts/patch-cra-deprecations.cjs && node scripts/render-resume.cjs",
     "start": "react-scripts start",
-    "prebuild": "node scripts/patch-cra-deprecations.cjs",
+    "prebuild": "node scripts/patch-cra-deprecations.cjs && node scripts/render-resume.cjs",
+    "resume:render": "node scripts/render-resume.cjs",
     "build": "react-scripts build",
     "pretest": "node scripts/patch-cra-deprecations.cjs",
     "test": "react-scripts test",
@@ -56,10 +57,12 @@
     ]
   },
   "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
     "@types/aria-query": "^5.0.4",
     "@types/react": "^18.3.24",
     "@types/react-dom": "^18.3.7",
     "@types/styled-components": "^5.1.18",
-    "@types/validator": "^13.7.1"
+    "@types/validator": "^13.7.1",
+    "pdfjs-dist": "^6.5.438"
   }
 }

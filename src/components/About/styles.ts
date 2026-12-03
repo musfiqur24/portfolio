@@ -132,7 +132,7 @@ export const Container = styled.section`
 
   }
 
-  @media (max-width: 700px) {
+  @media (max-width: 860px) {
     margin-top: 9rem;
 
     .about-layout {

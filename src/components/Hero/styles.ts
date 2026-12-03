@@ -9,73 +9,21 @@ export const Container = styled.section`
   padding: 10.5rem 0 4.5rem;
 
   .hero-copy {
+    min-width: 0;
     max-width: 69rem;
-  }
-
-  .engineer-signature {
-    width: min(100%, 56rem);
-}
-
-  .signature-bar {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    margin-bottom: 0.65rem;
-    color: var(--text-secondary);
-    font-family: "SFMono-Regular", Consolas, monospace;
-    font-size: 1rem;
-
-    i {
-      width: 0.65rem;
-      height: 0.65rem;
-      border-radius: 50%;
-      background: #ff796d;
-
-      &:nth-child(2) { background: #f4c95d; }
-      &:nth-child(3) { background: #5fe0a7; }
-    }
-
-    span { margin-left: 0.4rem; opacity: 0.75; }
   }
 
   .hero-kicker {
     display: inline-flex;
     align-items: center;
     margin: 0;
-    color: var(--text-color);
-    font-size: 1.2rem;
+    color: var(--green);
+    font-size: clamp(2rem, 2.4vw, 2.8rem);
     font-weight: 800;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
+    line-height: 1.3;
     text-transform: uppercase;
 
-  }
-
-  .code-twist {
-    display: block;
-    width: fit-content;
-    margin-top: 0.45rem;
-    padding: 0.35rem 0 0.45rem;
-    border-top: 1px solid color-mix(in srgb, var(--green) 25%, var(--border));
-    color: var(--text-secondary);
-    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-    font-size: 1.08rem;
-    line-height: 1.6;
-    letter-spacing: 0.01em;
-    max-width: 100%;
-
-    @media (max-width: 560px) {
-      margin-inline: auto;
-      font-size: 0.95rem;
-    }
-
-    span {
-      color: var(--pink);
-    }
-
-    strong {
-      color: var(--text-color);
-      font-weight: 700;
-    }
   }
 
   h1 {
@@ -102,17 +50,17 @@ export const Container = styled.section`
 
   .hero-usp {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
     margin-top: 2rem;
   }
 
   .usp-card {
     display: grid;
-    min-height: 6.2rem;
+    min-height: 7.6rem;
     align-content: center;
     gap: 0.35rem;
-    padding: 0.9rem 1rem;
+    padding: 1.3rem 1.4rem;
     border: 1px solid color-mix(in srgb, var(--green) 24%, var(--border));
     border-radius: 1rem;
     background: var(--card-bg);
@@ -126,21 +74,19 @@ export const Container = styled.section`
     }
 
     strong {
-      overflow: hidden;
+      overflow: visible;
       color: var(--text-color);
-      font-size: 1.18rem;
+      font-size: clamp(1.35rem, 1.45vw, 1.65rem);
       font-weight: 800;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      white-space: normal;
     }
 
     span {
-      overflow: hidden;
+      overflow: visible;
       color: var(--text-secondary);
-      font-size: 0.98rem;
+      font-size: 1.2rem;
       line-height: 1.25;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      white-space: normal;
     }
   }
 
@@ -372,7 +318,7 @@ export const Container = styled.section`
 
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 960px) {
     grid-template-columns: 1fr;
     min-height: 0;
     padding-top: 12rem;
@@ -420,6 +366,11 @@ export const Container = styled.section`
     .hero-usp {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .hero-description {
+      margin-inline: auto;
+    }
+
   }
 
   @media (max-width: 560px) {
@@ -444,7 +395,7 @@ export const Container = styled.section`
     }
 
     .hero-visual {
-      min-height: 34rem;
+      min-height: clamp(29rem, 85vw, 34rem);
     }
 
     .visual-parallax {
@@ -465,13 +416,15 @@ export const Container = styled.section`
     }
 
     .orbit-one {
-      width: 28rem;
-      height: 28rem;
+      width: min(86%, 28rem);
+      height: auto;
+      aspect-ratio: 1;
     }
 
     .orbit-two {
-      width: 33rem;
-      height: 33rem;
+      width: min(98%, 33rem);
+      height: auto;
+      aspect-ratio: 1;
     }
 
     .visual-note {
@@ -494,5 +447,12 @@ export const Container = styled.section`
       width: 100%;
       justify-content: center;
     }
+
+    .usp-card strong,
+    .usp-card span {
+      overflow: visible;
+      white-space: normal;
+    }
+
   }
 `;

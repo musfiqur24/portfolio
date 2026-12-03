@@ -49,7 +49,8 @@ export const Container = styled.header`
     gap: clamp(1.4rem, 2vw, 2.8rem);
     margin-left: auto;
 
-    a {
+    a,
+    .resume-link {
       position: relative;
       display: inline-flex;
       align-items: center;
@@ -199,21 +200,27 @@ export const Container = styled.header`
 
     nav {
       position: fixed;
-      inset: 0;
+      inset: 7.2rem 0 auto;
       display: grid;
       visibility: hidden;
       width: 100%;
-      height: 100dvh;
-      padding: 10rem 3rem 4rem;
-      place-content: center;
-      gap: 2.3rem;
+      height: calc(100dvh - 7.2rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 2rem max(2rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom));
+      align-content: start;
+      justify-content: stretch;
+      gap: 1rem;
       background: var(--background);
       opacity: 0;
       pointer-events: none;
       transform: translateY(-1rem);
       transition: opacity 0.26s ease, transform 0.26s ease, visibility 0.26s;
 
-      a {
+      a,
+      .resume-link {
+        min-height: 4.4rem;
+        justify-content: center;
         color: var(--text-color);
         font-size: 1.75rem;
         text-align: center;
@@ -236,10 +243,20 @@ export const Container = styled.header`
 
     .theme-toggle {
       margin-left: auto;
+      width: 4.4rem;
+      height: 4.4rem;
     }
 
     .menu {
       display: block;
+      width: 4.4rem;
+      height: 4.4rem;
+
+      &::before,
+      &::after,
+      span {
+        left: calc(50% - 0.8rem);
+      }
     }
   }
 

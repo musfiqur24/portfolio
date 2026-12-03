@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { Download, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { Container } from "./styles";
-import Resume from "../../assets/Musfiqur-Rahman.pdf";
+import { ResumePreview } from "./ResumePreview";
 
 const navigationItems = [
   { href: "#project", label: "Work" },
@@ -13,6 +13,7 @@ const navigationItems = [
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isLight, setIsLight] = useState(() =>
     document.documentElement.classList.contains("light")
   );
@@ -58,10 +59,17 @@ export function Header() {
             {label}
           </a>
         ))}
-        <a href={Resume} download className="resume-link" onClick={closeMenu}>
+        <button
+          type="button"
+          className="resume-link"
+          aria-haspopup="dialog"
+          onClick={() => {
+            closeMenu();
+            setIsResumeOpen(true);
+          }}
+        >
           <span>Resume</span>
-          <Download size={15} strokeWidth={2.2} aria-hidden="true" />
-        </a>
+        </button>
       </nav>
 
       <button
@@ -89,6 +97,7 @@ export function Header() {
       >
         <span />
       </button>
+      {isResumeOpen && <ResumePreview onClose={() => setIsResumeOpen(false)} />}
     </Container>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { m, useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -9,37 +9,9 @@ import Musfiqur from "../../assets/Musfiqur.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const careerStart = new Date(2024, 6, 1);
-
-function getExperienceDuration(now: Date) {
-  let years = now.getFullYear() - careerStart.getFullYear();
-  let months = now.getMonth() - careerStart.getMonth();
-
-  if (months < 0) {
-    years -= 1;
-    months += 12;
-  }
-
-  return { years, months };
-}
-
 export function Hero() {
   const prefersReducedMotion = useReducedMotion() ?? false;
   const heroRef = useRef<HTMLElement | null>(null);
-  const [now, setNow] = useState(() => new Date());
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setNow(new Date()), 60_000);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  const experience = getExperienceDuration(now);
-  const experienceLabel = [
-    `${experience.years} yr${experience.years === 1 ? "" : "s"}`,
-    experience.months ? `${experience.months} mo` : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
 
   useLayoutEffect(() => {
     const scope = heroRef.current;
@@ -103,53 +75,41 @@ export function Hero() {
     <Container id="home" ref={heroRef}>
       <div className="hero-copy">
         <Reveal delay={0.04}>
-          <div className="engineer-signature" aria-label="Engineering focus">
-            <div className="signature-bar" aria-hidden="true"><i /><i /><i /><span>engineer.ts</span></div>
-            <p className="hero-kicker">Software Engineer</p>
-            <p className="code-twist">
-              <span>const</span> engineer = &#123; stack: [
-              <strong>&quot;Java&quot;, &quot;Node.js&quot;, &quot;React&quot;</strong>], ships: <strong>&quot;reliable systems&quot;</strong> &#125;;
-            </p>
-          </div>
+          <p className="hero-kicker">Software Engineer</p>
         </Reveal>
 
         <Reveal delay={0.12}>
           <h1>
-            I build scalable web applications <span>and digital experiences.</span>
+            Engineering scalable systems. <span>Delivering real impact.</span>
           </h1>
         </Reveal>
 
         <Reveal delay={0.2}>
           <p className="hero-description">
-            I&apos;m Musfiqur Rahman, a software engineer focused on reliable
-            backend systems, clean APIs, and thoughtful product experiences.
+            I&apos;m Musfiqur Rahman, a software engineer specializing in backend
+            development, enterprise applications, system integrations and DevOps.
+            I turn complex business challenges into reliable, scalable and
+            production-ready solutions.
           </p>
         </Reveal>
 
         <Reveal delay={0.25}>
           <div className="hero-usp" aria-label="Profile highlights">
             <m.div className="usp-card" whileHover={prefersReducedMotion ? undefined : { y: -3 }}>
-              <m.strong
-                key={experienceLabel}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: prefersReducedMotion ? 0 : 0.24 }}
-              >
-                {experienceLabel}
-              </m.strong>
-              <span>Engineering experience</span>
+              <strong>Backend Engineering</strong>
+              <span>Scalable APIs &amp; services</span>
             </m.div>
             <m.div className="usp-card" whileHover={prefersReducedMotion ? undefined : { y: -3 }}>
-              <strong>CRM integration</strong>
-              <span>Connected business workflows</span>
+              <strong>System Integrations</strong>
+              <span>Connected business platforms</span>
             </m.div>
             <m.div className="usp-card" whileHover={prefersReducedMotion ? undefined : { y: -3 }}>
-              <strong>Full-stack</strong>
-              <span>Product delivery</span>
+              <strong>DevOps &amp; Cloud</strong>
+              <span>From code to production</span>
             </m.div>
             <m.div className="usp-card" whileHover={prefersReducedMotion ? undefined : { y: -3 }}>
-              <strong>Fintech systems</strong>
-              <span>Financial workflows &amp; APIs</span>
+              <strong>Enterprise Solutions</strong>
+              <span>Real-world business impact</span>
             </m.div>
           </div>
         </Reveal>

@@ -265,6 +265,9 @@ export const Container = styled.section`
 
     .method-value {
       font-size: 1.4rem;
+      overflow: visible;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
   }
 `;

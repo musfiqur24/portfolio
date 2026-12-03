@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { CalendarDays, ChevronDown, MapPin } from "lucide-react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Container, Card } from "./styles";
 import { Reveal } from "../motion/Reveal";
@@ -10,14 +10,14 @@ const roles = [
     title: "Junior Backend Engineer",
     company: "Hubxpert",
     period: "Feb 2026 - Present",
+    location: "UK & Bangladesh",
     highlights: [
-      "Build HubSpot automations that streamline lead, customer, and internal business processes.",
-      "Plan and execute data migrations from a range of source systems into HubSpot.",
-      "Integrate QuickBooks Online (QBO) with HubSpot to keep financial and CRM data connected.",
-      "Contribute to full-stack project development, from user-facing features to backend services.",
-      "Design and implement backend solution integrations for connected business workflows.",
-      "Create automated workflows with Zapier and n8n.",
-      "Deploy and maintain project workloads on Google Cloud Platform (GCP).",
+      "Contribute to Get Protocol, a patient portal built with Next.js, TypeScript, Medusa, and PostgreSQL, covering treatment intake, bloodwork uploads, consultations, prescriptions, and medication orders.",
+      "Connect Get Protocol with HubSpot, Clerk, Google Calendar, and eWAY to coordinate patient accounts, clinical workflows, appointment scheduling, and payments.",
+      "Build CRM migration tools that import spreadsheet records and Monday.com attachments into HubSpot, with field mapping, validation, dry runs, private file uploads, and association management.",
+      "Develop Ontraport-to-HubSpot migrations for contacts and activity history, using PostgreSQL and Prisma to track progress, coordinate workers, retry failures, and resume interrupted runs.",
+      "Integrate QuickBooks Online with HubSpot and build business automations using HubSpot APIs, Zapier, and n8n.",
+      "Work on DevOps for Get Protocol using Docker, GitHub Actions, and Google Artifact Registry to build and deploy application services to Google Cloud Platform.",
     ],
   },
   {
@@ -27,9 +27,11 @@ const roles = [
     period: "Apr 2025 - Jan 2026",
     location: "Dhaka, Bangladesh",
     highlights: [
-      "Developed the Admin - Financial Module, including COA, Trial Balance, Income Statement, and A/C Head Config.",
-      "Built REST APIs with Java Spring Boot.",
-      "Designed and generated financial reports using Jaspersoft Studio.",
+      "Worked on DEENA, an English/Bangla education platform covering student admissions, academic records, attendance, fee collection, and institutional accounting, using React, TypeScript, Spring Boot, and Oracle.",
+      "Developed financial modules including chart of accounts, vouchers, trial balance, income statements, and account configuration, with reports generated using JasperReports and Jaspersoft Studio.",
+      "Contributed to Microfinance Monitor for PKSF partner NGOs including RIC, SNF, NDP, and SKS, supporting member registration, loan proposals, repayments, savings collections, and branch dashboards.",
+      "Built Spring Boot REST APIs and worked on collection validation, service-charge and rebate calculations, branch-based access, and Redis caching for microfinance workflows.",
+      "Worked on FeedTrack for NDP using React, TypeScript, Express.js, PostgreSQL, and Prisma, connecting procurement approvals and weighbridge verification with warehouse stock, feed recipes, production, dispatch, and lot traceability.",
     ],
   },
   {
@@ -82,10 +84,6 @@ export default function Experience() {
             <span className="eyebrow">02 / Shipping history</span>
             <h2>Experience in the real world</h2>
           </div>
-          <p>
-            Building dependable backend systems, thoughtful automations, and
-            connected workflows from ticket to deploy.
-          </p>
         </div>
       </Reveal>
 
@@ -98,14 +96,10 @@ export default function Experience() {
           return (
             <Reveal key={role.id} delay={index * 0.12}>
               <m.div
-                whileHover={prefersReducedMotion ? undefined : { y: -7 }}
-                whileTap={prefersReducedMotion ? undefined : { scale: 0.995 }}
+                whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                 transition={{ duration: 0.24, ease: "easeOut" }}
               >
-                <Card data-open={isOpen ? "true" : "false"}>
-                  <div className="role-index" aria-hidden="true">
-                    0{index + 1}
-                  </div>
+                <Card data-open={isOpen ? "true" : "false"} data-current={index === 0 ? "true" : "false"}>
                   <div className="role-content">
                     <div className="role-summary">
                       <button
@@ -125,20 +119,20 @@ export default function Experience() {
                         </span>
                       </button>
                       <div className="role-heading">
-                        <span className="role-label">
-                          {index === 0 ? "Current role" : "Previous role"}
-                        </span>
+                        <div className="role-company-row">
+                          <h4>{role.company}</h4>
+                          {index === 0 && <span className="role-label">Current role</span>}
+                        </div>
                         <h3 id={titleId}>{role.title}</h3>
-                        <h4>{role.company}</h4>
+                        <div className="role-meta" aria-label="Role details">
+                          <span><CalendarDays size={14} aria-hidden="true" />{role.period}</span>
+                          {role.location ? <span><MapPin size={14} aria-hidden="true" />{role.location}</span> : null}
+                        </div>
                       </div>
                       <div className="role-actions">
-                        <div className="role-meta" aria-label="Role details">
-                          <span>{role.period}</span>
-                          {role.location ? <span>{role.location}</span> : null}
-                        </div>
                         <span className="drawer-indicator" aria-hidden="true">
                           <span>
-                            {isOpen ? "Hide highlights" : "View highlights"}
+                            {isOpen ? "Close details" : "View details"}
                           </span>
                           <ChevronDown size={18} strokeWidth={2.15} />
                         </span>
@@ -164,8 +158,8 @@ export default function Experience() {
                         >
                           <div className="drawer-inner">
                             <div className="drawer-heading">
-                              <span>Key contributions // shipped</span>
-                              <span>{role.highlights.length} highlights</span>
+                              <span>Key contributions</span>
+                              <span>{String(role.highlights.length).padStart(2, "0")} highlights</span>
                             </div>
                             <m.ul
                               animate="visible"

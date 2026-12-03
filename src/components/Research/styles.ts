@@ -194,7 +194,7 @@ export const Container = styled.section`
     font-weight: 800;
   }
 
-  @media (max-width: 800px) {
+  @media (max-width: 960px) {
     padding-top: 6rem;
 
     .section-heading,
@@ -217,6 +217,10 @@ export const Container = styled.section`
   }
 
   @media (max-width: 560px) {
+    .research-meta {
+      flex-wrap: wrap;
+    }
+
     .research-card {
       gap: 2.2rem;
       padding: 1.5rem;

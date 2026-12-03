@@ -117,7 +117,8 @@ export const GlobalStyle = createGlobalStyle`
         }
 
         @media (min-width: 961px) {
-          nav a {
+          nav a,
+          nav .resume-link {
             color: rgba(255, 255, 255, 0.9);
 
             &::after {
@@ -198,14 +199,9 @@ export const GlobalStyle = createGlobalStyle`
       }
 
       main .project-preview {
-        border-color: rgba(27, 67, 50, 0.26);
-        background: linear-gradient(
-          145deg,
-          #153628,
-          #23533e 60%,
-          #1b4332
-        );
-        box-shadow: 0 1.8rem 4.5rem rgba(24, 34, 28, 0.14);
+        border: 0;
+        background: transparent;
+        box-shadow: none;
       }
 
       main .carousel-controls button,
@@ -242,6 +238,19 @@ export const GlobalStyle = createGlobalStyle`
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+  }
+
+  #root {
+    min-width: 0;
+  }
+
+  main section[id] {
+    /* The root scroll-padding already clears the fixed navigation. */
+    scroll-margin-top: 0;
+  }
+
+  main :where(div, article, section) {
+    min-width: 0;
   }
 
   html {
@@ -346,7 +355,7 @@ export const GlobalStyle = createGlobalStyle`
 
   @media (max-width: 560px) {
     html {
-      font-size: 60%;
+      font-size: 62.5%;
     }
 
     body {
@@ -411,6 +420,14 @@ export const GlobalStyle = createGlobalStyle`
     main a,
     main span {
       max-width: 100%;
+    }
+  }
+
+  @media (max-width: 960px) {
+    input,
+    textarea,
+    select {
+      font-size: 16px;
     }
   }
 

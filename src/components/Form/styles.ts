@@ -154,6 +154,12 @@ export const Container = styled.div`
   }
 
   @media (max-width: 560px) {
+    input,
+    textarea {
+      min-width: 0;
+      font-size: 16px;
+    }
+
     .form-heading {
       margin-bottom: 1.8rem;
     }

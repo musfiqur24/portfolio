@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { sectionLayout } from "../../styles/sections";
 
 export const Container = styled.main`
   position: relative;
@@ -26,7 +27,7 @@ export const Container = styled.main`
 
   @media (max-width: 767px) {
     width: 100%;
-    padding-inline: 1.4rem;
+    padding-inline: clamp(1.6rem, 4vw, 2.8rem);
 
     [id^="tsparticles"] {
       opacity: 0.42;
@@ -35,5 +36,9 @@ export const Container = styled.main`
 
   @media (max-width: 380px) {
     padding-inline: 1rem;
+  }
+
+  && {
+    ${sectionLayout}
   }
 `;

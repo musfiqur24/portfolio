@@ -90,8 +90,8 @@ export const Container = styled.footer`
     a {
       display: grid;
       place-items: center;
-      width: 4rem;
-      height: 4rem;
+      width: 4.4rem;
+      height: 4.4rem;
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-color: color-mix(in srgb, var(--text-color) 14%, transparent);
       border-radius: 1.15rem;
@@ -145,6 +145,11 @@ export const Container = styled.footer`
     .footer-brand,
     .social-media {
       justify-self: center;
+    }
+
+    .social-media {
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
     .copyright {

@@ -123,8 +123,7 @@ const technologyGroups: TechnologyGroup[] = [
 ];
 
 export function TechStack() {
-  const prefersReducedMotion = useReducedMotion() ?? false;
-
+  const reducedMotion = useReducedMotion();
   return (
     <Container id="tech-stack" aria-labelledby="tech-stack-heading">
       <div className="tech-stack-header">
@@ -143,52 +142,18 @@ export function TechStack() {
         </Reveal>
       </div>
 
-      <div className="technology-groups">
-        {technologyGroups.map((group, groupIndex) => (
-          <Reveal key={group.label} delay={groupIndex * 0.08}>
-            <m.section
-              className="technology-group"
-              layout
-              aria-labelledby={`tech-group-${groupIndex}`}
-              whileHover={
-                prefersReducedMotion ? undefined : { y: -6, scale: 1.012 }
-              }
-              transition={{ duration: prefersReducedMotion ? 0 : 0.24, ease: "easeOut" }}
-            >
-              <div className="group-heading">
-                <span className="group-number">0{groupIndex + 1}</span>
-                <div>
-                  <h3 id={`tech-group-${groupIndex}`}>{group.label}</h3>
-                  <p>{group.description}</p>
-                </div>
-              </div>
-
-              <ul className="technology-list">
-                {group.technologies.map((technology, technologyIndex) => {
-                  const FallbackIcon = technology.fallbackIcon;
-
-                  return (
-                    <m.li
-                      key={technology.name}
-                      className="technology-tile"
-                      initial={
-                        prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }
-                      }
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.3 }}
-                      whileHover={
-                        prefersReducedMotion
-                          ? undefined
-                          : { y: -2, scale: 1.015, transition: { duration: 0.18 } }
-                      }
-                      transition={{
-                        duration: prefersReducedMotion ? 0 : 0.32,
-                        delay: prefersReducedMotion
-                          ? 0
-                          : groupIndex * 0.04 + technologyIndex * 0.055,
-                        ease: "easeOut",
-                      }}
-                    >
+      <div className="toolkit-layout">
+        {technologyGroups.map((group) => (
+          <div key={group.label} className="toolkit-page">
+          <h3>{group.label}</h3>
+          <m.ul initial="waiting" whileInView="visible" viewport={{ once: true, amount: 0.1 }}>
+            {group.technologies.map((technology, index) => {
+              const FallbackIcon = technology.fallbackIcon;
+              return (
+                <m.li key={technology.name} variants={{
+                  waiting: { opacity: reducedMotion ? 1 : 0, y: reducedMotion ? 0 : -96 },
+                  visible: { opacity: 1, y: 0 },
+                }} transition={{ duration: reducedMotion ? 0 : 0.55, delay: reducedMotion ? 0 : index * 0.06, ease: "easeOut" }}>
                       <span
                         className="technology-icon"
                         style={
@@ -209,12 +174,11 @@ export function TechStack() {
                         ) : null}
                       </span>
                       <span className="technology-name">{technology.name}</span>
-                    </m.li>
-                  );
-                })}
-              </ul>
-            </m.section>
-          </Reveal>
+                </m.li>
+              );
+            })}
+          </m.ul>
+          </div>
         ))}
       </div>
     </Container>

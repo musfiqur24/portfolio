@@ -409,7 +409,14 @@ export const Container = styled.section`
     }
 
     .certification-card {
-      grid-template-columns: minmax(0, 1fr) minmax(25rem, 0.9fr);
+      grid-template-columns: 1fr;
+      height: auto;
+      min-height: 0;
+    }
+
+    .certificate-image {
+      border-top: 1px solid var(--border);
+      border-left: 0;
     }
   }
 
@@ -449,7 +456,7 @@ export const Container = styled.section`
 
     .certification-carousel-footer {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr);
       gap: 0.8rem;
       margin-top: 1rem;
       padding: 0 1.25rem 1.25rem;
@@ -457,15 +464,20 @@ export const Container = styled.section`
 
     .certification-progress {
       gap: 0.45rem;
+
+      button {
+        height: 4.4rem;
+      }
     }
 
     .certification-controls {
+      justify-content: center;
       gap: 0.55rem;
       padding-right: 0;
 
       button {
-        width: 4rem;
-        height: 4rem;
+        width: 4.4rem;
+        height: 4.4rem;
       }
     }
   }
