@@ -26,6 +26,43 @@ export const Container = styled.section`
 
   }
 
+  .engineer-signature {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .signature-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--text-secondary);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+
+    i {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      opacity: 0.75;
+
+      &:nth-child(1) { background: #ff5f57; }
+      &:nth-child(2) { background: #febc2e; }
+      &:nth-child(3) { background: #28c840; }
+    }
+  }
+
+  .code-twist {
+    max-width: 62rem;
+    color: var(--text-secondary);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: clamp(1rem, 1.15vw, 1.25rem);
+    line-height: 1.6;
+
+    span { color: var(--pink); }
+    strong { color: var(--green); font-weight: 600; }
+  }
+
   h1 {
     max-width: 72rem;
     margin-top: 1.2rem;

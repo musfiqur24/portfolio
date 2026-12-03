@@ -5,6 +5,7 @@ import { Hero } from "../Hero/Hero";
 import { About } from "../About/About";
 import { Contact } from "../Contact/Contact";
 import { Project } from "../Project/Project";
+import { CaseStudies } from "../CaseStudies/CaseStudies";
 import { TechStack } from "../TechStack/TechStack";
 import { Certifications } from "../Certifications/Certifications";
 import { Research } from "../Research/Research";
@@ -128,6 +129,7 @@ export function Main() {
       )}
       <Hero />
       <Project />
+      <CaseStudies />
       <Experience />
       <TechStack />
       <Certifications />

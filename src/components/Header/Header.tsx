@@ -5,6 +5,7 @@ import { ResumePreview } from "./ResumePreview";
 
 const navigationItems = [
   { href: "#project", label: "Work" },
+  { href: "#case-studies", label: "Case Studies" },
   { href: "#about", label: "About" },
   { href: "#research", label: "Research" },
   { href: "#certifications", label: "Certifications" },
